@@ -1,0 +1,4 @@
+"use client";
+import {useState} from "react";
+import {useLab} from "@/store/LabStore";
+export function EventPanel(){const {events}=useLab();const [filter,setFilter]=useState("ALL");const shown=filter==="ALL"?events:events.filter(e=>e.severity===filter);return <article className="panel"><div className="sectionHead"><div><p className="eyebrow">EVENT BUS</p><h2>Infrastructure events</h2></div><span className="eventCount">{events.length} EVENTS</span></div><div className="eventFilters">{["ALL","INFO","WARNING","CRITICAL"].map(x=><button className={filter===x?"active":""} onClick={()=>setFilter(x)} key={x}>{x}</button>)}</div><div className="events">{shown.map(e=><div key={e.id} className={e.severity.toLowerCase()}><time>{e.time}</time><b>{e.severity}</b><span>{e.source}</span><p>{e.message}</p></div>)}</div></article>}
